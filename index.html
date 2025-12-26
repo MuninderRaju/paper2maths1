@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Mock Test - Part 1 (30 Questions)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1565c0, #1976d2); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #e3f2fd; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #bbdefb; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #1565c0; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e3f2fd; border-color: #1565c0; }
+        #submit-btn { width: 100%; padding: 15px; background: #1565c0; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #1565c0; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #eef7ff; border-radius: 5px; font-size: 0.95rem; color: #0d47a1; border: 1px dashed #1565c0; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #1565c0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Paper-2: Part 1</h1>
+        <p>Number System (సంఖ్యా వ్యవస్థ) - 30 Application Questions</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1565c0; font-size: 1.2rem;">Time Left: 45:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Result / మీ ఫలితం</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The sum of the first 20 natural numbers is: | మొదటి 20 సహజ సంఖ్యల మొత్తం ఎంత?", options: ["190 | 190", "200 | 200", "210 | 210", "220 | 220"], correct: 2, exp: "Formula: n(n+1)/2 = 20(21)/2 = 10 * 21 = 210." },
+        { q: "2. The smallest prime number is: | అత్యంత చిన్న ప్రధాన సంఖ్య ఏది?", options: ["1 | 1", "2 | 2", "3 | 3", "0 | 0"], correct: 1, exp: "2 is the only even prime and the smallest prime number." },
+        { q: "3. Which of the following is divisible by 3? | క్రింది వాటిలో 3 చే భాగించబడే సంఖ్య ఏది?", options: ["1234 | 1234", "5678 | 5678", "7113 | 7113", "8021 | 8021"], correct: 2, exp: "Sum of digits of 7113 is 7+1+1+3=12. Since 12 is divisible by 3, the number is divisible by 3." },
+        { q: "4. The HCF of 24 and 36 is: | 24 మరియు 36 ల గరిష్ట సామాన్య కారణాంకం (HCF) ఎంత?", options: ["6 | 6", "12 | 12", "18 | 18", "24 | 24"], correct: 1, exp: "Factors of 24: 1,2,3,4,6,8,12,24. Factors of 36: 1,2,3,4,6,9,12,18,36. Highest common is 12." },
+        { q: "5. Every rational number is also a: | ప్రతి అకరణీయ సంఖ్య ఒక ____ అవుతుంది.", options: ["Whole number | పూర్ణాంకం", "Integer | పూర్ణ సంఖ్య", "Real number | వాస్తవ సంఖ్య", "Natural number | సహజ సంఖ్య"], correct: 2, exp: "Real numbers include both rational and irrational numbers." },
+        { q: "6. Smallest composite number is: | అత్యంత చిన్న సంయుక్త సంఖ్య ఏది?", options: ["2 | 2", "3 | 3", "4 | 4", "6 | 6"], correct: 2, exp: "4 is the first number having more than two factors (1, 2, 4)." },
+        { q: "7. LCM of 15, 20 and 30 is: | 15, 20 మరియు 30 ల కనిష్ట సామాన్య గుణిజం (LCM) ఎంత?", options: ["30 | 30", "40 | 40", "60 | 60", "120 | 120"], correct: 2, exp: "Multiples of 30: 30, 60... 60 is divisible by both 15 and 20. So LCM is 60." },
+        { q: "8. A number ending in 0 or 5 is always divisible by: | 0 లేదా 5 తో అంతమయ్యే సంఖ్య ఎల్లప్పుడూ దేనిచే భాగించబడుతుంది?", options: ["2 | 2", "3 | 3", "5 | 5", "10 | 10"], correct: 2, exp: "This is the divisibility rule for 5." },
+        { q: "9. Value of (1/2) + (1/3) is: | (1/2) + (1/3) విలువ ఎంత?", options: ["2/5 | 2/5", "5/6 | 5/6", "1/5 | 1/5", "2/6 | 2/6"], correct: 1, exp: "Find common denominator 6. (3/6) + (2/6) = 5/6." },
+        { q: "10. Additive identity of numbers is: | సంఖ్యల యొక్క సంకలన తత్సమము (Identity) ఏది?", options: ["1 | 1", "0 | 0", "-1 | -1", "None | ఏదీ కాదు"], correct: 1, exp: "Adding 0 to any number does not change its value." },
+        { q: "11. The multiplicative inverse of 4/5 is: | 4/5 యొక్క గుణకార విలోమం ఏది?", options: ["-4/5 | -4/5", "5/4 | 5/4", "1 | 1", "0 | 0"], correct: 1, exp: "Multiplicative inverse of a/b is b/a. So, 5/4." },
+        { q: "12. Sum of two even numbers is always: | రెండు సరి సంఖ్యల మొత్తం ఎల్లప్పుడూ:", options: ["Odd | బేసి సంఖ్య", "Even | సరి సంఖ్య", "Prime | ప్రధాన సంఖ్య", "Irrational | కరణీయ సంఖ్య"], correct: 1, exp: "Example: 2 + 4 = 6 (Even)." },
+        { q: "13. Difference between place value and face value of 5 in 7582 is: | 7582 లో 5 యొక్క స్థాన విలువ మరియు సహజ విలువ మధ్య భేదం ఎంత?", options: ["500 | 500", "495 | 495", "5 | 5", "450 | 450"], correct: 1, exp: "Place value = 500, Face value = 5. Difference = 500 - 5 = 495." },
+        { q: "14. A terminating decimal is always a/an: | అంతమయ్యే దశాంశం ఎల్లప్పుడూ ఒక ____.", options: ["Rational number | అకరణీయ సంఖ్య", "Irrational number | కరణీయ సంఖ్య", "Natural number | సహజ సంఖ్య", "Whole number | పూర్ణాంకం"], correct: 0, exp: "Terminating decimals can be written in p/q form." },
+        { q: "15. Number of factors for a prime number is: | ఒక ప్రధాన సంఖ్యకు ఉండే కారణాంకాల సంఖ్య ఎంత?", options: ["1 | 1", "2 | 2", "Infinite | అనంతం", "0 | 0"], correct: 1, exp: "A prime number has only two factors: 1 and itself." },
+        { q: "16. Sum of -10 and 15 is: | -10 మరియు 15 ల మొత్తం ఎంత?", options: ["25 | 25", "-25 | -25", "5 | 5", "-5 | -5"], correct: 2, exp: "-10 + 15 = 5." },
+        { q: "17. Which is neither prime nor composite? | ప్రధాన సంఖ్య మరియు సంయుక్త సంఖ్య రెండూ కానిది ఏది?", options: ["0 | 0", "1 | 1", "2 | 2", "3 | 3"], correct: 1, exp: "1 is a unique number, not prime and not composite." },
+        { q: "18. Product of a non-zero rational and an irrational number is: | ఒక అకరణీయ మరియు ఒక కరణీయ సంఖ్యల లబ్దం ఎల్లప్పుడూ:", options: ["Rational | అకరణీయ", "Irrational | కరణీయ", "Whole number | పూర్ణాంకం", "Zero | సున్నా"], correct: 1, exp: "Example: 2 * root 3 = 2 root 3 (Irrational)." },
+        { q: "19. The result of 0 divided by any non-zero number is: | సున్నాను ఏదైనా సంఖ్యతో భాగిస్తే వచ్చే ఫలితం:", options: ["1 | 1", "The number itself | అదే సంఖ్య", "0 | 0", "Undefined | నిర్వచించలేము"], correct: 2, exp: "0/n = 0." },
+        { q: "20. Any number divided by 0 is: | ఏదైనా సంఖ్యను సున్నాతో భాగిస్తే వచ్చే ఫలితం:", options: ["0 | 0", "1 | 1", "The number itself | అదే సంఖ్య", "Undefined | నిర్వచించలేము"], correct: 3, exp: "Division by zero is not defined in mathematics." },
+        { q: "21. HCF of 17 and 19 is: | 17 మరియు 19 ల గ.సా.కా (HCF) ఎంత?", options: ["1 | 1", "17 | 17", "19 | 19", "323 | 323"], correct: 0, exp: "17 and 19 are co-primes. HCF of co-primes is always 1." },
+        { q: "22. The square of an odd number is always: | ఒక బేసి సంఖ్య యొక్క వర్గం ఎల్లప్పుడూ:", options: ["Even | సరి", "Odd | బేసి", "Prime | ప్రధాన", "Negative | ఋణ"], correct: 1, exp: "Example: 3 * 3 = 9 (Odd)." },
+        { q: "23. If n is a natural number, then root n is: | n ఒక సహజ సంఖ్య అయితే, root n అనేది ఎల్లప్పుడూ:", options: ["Natural | సహజ", "Rational | అకరణీయ", "Irrational | కరణీయ", "Either rational or irrational | అకరణీయ లేదా కరణీయ"], correct: 3, exp: "Root 4 = 2 (Rational), but root 2 is irrational." },
+        { q: "24. GCD is another name for: | GCD అనేది దేనికి మరొక పేరు?", options: ["LCM | క.సా.గు", "HCF | గ.సా.కా", "Product | లబ్దం", "Factor | కారణాంకం"], correct: 1, exp: "GCD stands for Greatest Common Divisor, which is same as HCF." },
+        { q: "25. Which digit is in the units place of (25) power 10? | (25) పవర్ 10 యొక్క ఒకట్ల స్థానంలో ఉండే అంకె ఏది?", options: ["0 | 0", "2 | 2", "5 | 5", "1 | 1"], correct: 2, exp: "Any power of a number ending in 5 always ends in 5." },
+        { q: "26. How many prime numbers are there between 1 and 50? | 1 నుండి 50 మధ్య ఎన్ని ప్రధాన సంఖ్యలు ఉన్నాయి?", options: ["10 | 10", "12 | 12", "15 | 15", "25 | 25"], correct: 2, exp: "There are 15 primes: 2,3,5,7,11,13,17,19,23,29,31,37,41,43,47." },
+        { q: "27. The value of |-5| + |5| is: | |-5| + |5| విలువ ఎంత?", options: ["0 | 0", "10 | 10", "-10 | -10", "5 | 5"], correct: 1, exp: "Absolute value |x| is always positive. 5 + 5 = 10." },
+        { q: "28. Smallest 3-digit prime number is: | అత్యంత చిన్న మూడు అంకెల ప్రధాన సంఖ్య ఏది?", options: ["100 | 100", "101 | 101", "103 | 103", "107 | 107"], correct: 1, exp: "101 has no factors other than 1 and 101." },
+        { q: "29. Sum of the first 5 prime numbers is: | మొదటి 5 ప్రధాన సంఖ్యల మొత్తం ఎంత?", options: ["28 | 28", "26 | 26", "18 | 18", "17 | 17"], correct: 0, exp: "2 + 3 + 5 + 7 + 11 = 28." },
+        { q: "30. Binary number system uses how many digits? | బైనరీ సంఖ్యా వ్యవస్థలో ఎన్ని అంకెలు ఉంటాయి?", options: ["10 | 10", "2 | 2", "8 | 8", "1 | 1"], correct: 1, exp: "Binary system uses only two digits: 0 and 1." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Explanation:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of ${questions.length}. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
